@@ -1503,9 +1503,9 @@ footer{padding:26px 0;color:var(--muted);font-size:14px}
     ["2021-12-21","21 December 2021 · First spike","Gas reaches €182. Margin calls multiply; liquidity managed through triangulations, sleeves and EFPs"],
     ["2022-03-07","7 March 2022 · War and sanctions","Gas €227 on 7 March, Brent $133 the next day. EUR 600m of exposure to a counterparty about to be wound up moved to the exchange through EFPs"],
     ["2022-08-26","26 August 2022 · The peak","Gas settles at €339 per MWh, its record. Concentration and wrong-way risk presented to the Government of Norway"],
-    ["2025-01-03","2025 · CFP Energy","Head of Credit: the function built from the ground up, Credit Committee chair, Brazil and CEE expansion"],
+    ["2025-05-02","May 2025 · CFP Energy","Head of Credit: the function built from the ground up, Credit Committee chair, Brazil and CEE expansion"],
     ["2026-04-07","7 April 2026 · Strait of Hormuz","Brent spot reaches $138 with the strait effectively closed"],
-    ["2026-05-08","Now · MB Energy","Head of Credit across Germany, the UK, the US and Singapore"]
+    ["2026-05-08","From August 2026 · MB Energy","Head of Credit across Germany, the UK, the US and Singapore"]
   ];
   var ride=(function(){
     var SKY={tex:null,loading:false};
@@ -1727,11 +1727,15 @@ footer{padding:26px 0;color:var(--muted);font-size:14px}
       if(!r){r=renderer(cv);scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(60,1,.1,500);helper=new THREE.PerspectiveCamera();}
       start();rideOpen=true;$("rExit").focus();
     }
-    function close(){el.hidden=true;$("rStatic").hidden=true;rideOpen=false;document.body.classList.remove("noscroll");clear();S=null;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+    function close(){if(location.hash==="#ride")history.replaceState(null,"",location.pathname+location.search);el.hidden=true;$("rStatic").hidden=true;rideOpen=false;document.body.classList.remove("noscroll");clear();S=null;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
     $("rExit").addEventListener("click",close);
     $("rPause").addEventListener("click",function(){if(!rs)return;if(paused){paused=false;rs.manual=false;rs.hmax=S.P[Math.min(S.M,Math.floor(rs.s/S.L*S.M))].y;rs.v=4;rs.t=9;rs.si=-1;for(var k=0;k<S.st.length;k++)if(S.st[k].s<=rs.s)rs.si=k;$("rPause").textContent="Pause";}else{paused=true;$("rPause").textContent="Resume ride";}});
     document.addEventListener("keydown",function(e){if(el.hidden)return;if(e.key==="Escape"){e.preventDefault();close();}else if(e.key===" "&&rideOpen&&e.target.tagName!=="BUTTON"&&e.target!==sl){e.preventDefault();$("rPause").click();}});
     [].forEach.call(document.querySelectorAll("[data-ride]"),function(b){b.addEventListener("click",open);});
+    // Direct link: an address ending in #ride opens the ride
+    function fromLink(){if(location.hash==="#ride"&&el.hidden)open();}
+    window.addEventListener("hashchange",fromLink);
+    if(document.readyState==="complete")setTimeout(fromLink,0);else window.addEventListener("load",function(){setTimeout(fromLink,0);});
     return{tick:tick};
   })();
 
