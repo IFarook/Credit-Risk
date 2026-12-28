@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Author: Irfan Farook -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Margin Call | Irfan Farook</title>
+<meta name="author" content="Irfan Farook">
+<meta name="description" content="A short animated film on what a credit team does when a counterparty cannot meet its margin call.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Margin Call">
+<meta property="og:description" content="A short animated film on what a credit team does when a counterparty cannot meet its margin call.">
+<meta property="og:url" content="https://ifarook.github.io/Credit-Risk/film/">
+<meta property="og:image" content="https://ifarook.github.io/Credit-Risk/film/thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#04070d;color:#eef1f6;font:400 16px/1.55 "IBM Plex Sans",Arial,sans-serif;display:flex;flex-direction:column}
+a{color:#e8a06a}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px}
+header b{font:800 26px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+header a{padding:10px 0;font-weight:500}
+main{width:100%;max-width:min(1280px,calc((100vh - 190px)*16/9));min-width:min(100%,560px);margin:0 auto;padding:0 24px 28px;flex:1}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+video{display:block;width:100%;height:100%}
+#go{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:url(../the-margin-call-poster.jpg) center/cover;color:#eef1f6;text-align:left;font:inherit}
+#go[hidden]{display:none}
+#go span{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;gap:18px;padding:90px 28px 26px;background:linear-gradient(transparent,rgba(4,7,13,.88))}
+#go i{flex:none;width:72px;height:72px;border-radius:50%;background:#e8a06a;display:grid;place-items:center}
+#go svg{width:30px;fill:#04070d;margin-left:4px}
+#go b{display:block;font:800 clamp(30px,5vw,56px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+#go:focus-visible{outline:3px solid #e8a06a;outline-offset:-5px}
+p{margin:14px 0 0;color:#aebbd0;font-size:14px;max-width:80ch}
+@media(max-width:560px){header,main{padding-left:16px;padding-right:16px}#go span{padding:50px 16px 14px;gap:12px}#go i{width:52px;height:52px}#go svg{width:22px}#go b{font-size:26px}#go em{font-size:13px}}
+</style>
+</head>
+<body>
+<header><b>Irfan Farook</b><a href="../">Visit my website</a></header>
+<main>
+  <div class="screen">
+    <video id="film" src="../the-margin-call.mp4" preload="auto" playsinline aria-label="The Margin Call, a short animated film"></video>
+    <button id="go" type="button" aria-label="Play The Margin Call, 2 minutes 1 second, with sound"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></i><em style="font-style:normal"><b>The Margin Call</b>Play the film · 2 min 1 sec · with sound</em></span></button>
+  </div>
+  <p>An original fictional story by Irfan Farook, animated with AI. The firms, people and figures are invented, and it is not affiliated with any other film or company.</p>
+</main>
+<script>
+(function(){
+  var v=document.getElementById("film"),go=document.getElementById("go");
+  function playing(){go.hidden=true;v.controls=true;}
+  function rest(){go.hidden=false;v.controls=false;}
+  v.addEventListener("play",playing);
+  v.addEventListener("ended",function(){v.currentTime=0;rest();});
+  go.addEventListener("click",function(){var p=v.play();if(p&&p.catch)p.catch(rest);v.focus();});
+  // Start straight away where the browser allows sound; otherwise the play button stays
+  var p=v.play();if(p&&p.catch)p.catch(rest);
+})();
+</script>
+</body>
+</html>
